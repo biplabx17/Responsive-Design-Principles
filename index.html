@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive UI Design</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background: #1e293b;
+            color: white;
+            padding: 15px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            color: #38bdf8;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1100px;
+            width: 90%;
+            margin: 35px auto;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 35px 15px;
+        }
+
+        .hero h1 {
+            font-size: 34px;
+            color: #1e40af;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #64748b;
+            font-size: 16px;
+        }
+
+        /* Card Layout */
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-top: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h2 {
+            color: #2563eb;
+            margin-bottom: 12px;
+            font-size: 21px;
+        }
+
+        .card p {
+            color: #64748b;
+            margin-bottom: 18px;
+        }
+
+        /* Buttons */
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        /* Image */
+        .responsive-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        /* Information Section */
+        .info {
+            background: white;
+            padding: 30px;
+            margin-top: 30px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .info h2 {
+            color: #1e40af;
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: #1e293b;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        /* Tablet Responsive Design */
+        @media screen and (max-width: 768px) {
+            nav {
+                padding: 15px 4%;
+            }
+
+            .card-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .container {
+                width: 92%;
+            }
+        }
+
+        /* Mobile Responsive Design */
+        @media screen and (max-width: 480px) {
+            nav {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .card-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 25px 5px;
+            }
+
+            .hero h1 {
+                font-size: 23px;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .info {
+                padding: 20px;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Responsive UI</div>
+
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Responsive Web Design</h1>
+        <p>One design that works on mobile, tablet and desktop.</p>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <section class="card-container" id="features">
+
+            <div class="card">
+                <h2>📱 Mobile Friendly</h2>
+                <p>
+                    The layout automatically adjusts to smaller
+                    mobile screens using CSS media queries.
+                </p>
+                <button onclick="showMessage('Mobile Friendly')">
+                    Learn More
+                </button>
+            </div>
+
+            <div class="card">
+                <h2>💻 Desktop Design</h2>
+                <p>
+                    Flexible layouts provide a clean and
+                    comfortable experience on desktop screens.
+                </p>
+                <button onclick="showMessage('Desktop Design')">
+                    Learn More
+                </button>
+            </div>
+
+            <div class="card">
+                <h2>📲 Tablet Support</h2>
+                <p>
+                    Grid layouts adjust automatically to
+                    provide a better tablet experience.
+                </p>
+                <button onclick="showMessage('Tablet Support')">
+                    Learn More
+                </button>
+            </div>
+
+        </section>
+
+        <!-- About Section -->
+        <section class="info" id="about">
+            <h2>About This Project</h2>
+
+            <p>
+                This project demonstrates responsive design
+                principles using HTML, CSS and JavaScript.
+                Media queries, flexible grids and responsive
+                images help the interface adapt to different
+                screen sizes and devices.
+            </p>
+
+            <br>
+
+            <button onclick="showWelcome()">
+                Get Started
+            </button>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Responsive UI Design | Internship Project</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        function showMessage(feature) {
+            alert("You selected: " + feature);
+        }
+
+        function showWelcome() {
+            alert("Welcome to Responsive Web Design!");
+        }
+    </script>
+
+</body>
+</html>
